@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Saffron Pencil Sketch</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            background: #f5f5f5;
+        }
+
+        h1 {
+            color: #ff6f00;
+        }
+
+        form {
+            margin: 20px;
+        }
+
+        img {
+            margin-top: 20px;
+            border: 4px solid #ff6f00;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #ff6f00;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #e65100;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Saffron Pencil Sketch Generator</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" required>
+        <button type="submit">Generate Sketch</button>
+    </form>
+
+    {% if result %}
+        <h2>Result:</h2>
+        <img src="{{ url_for('static', filename='output.png') }}" width="400">
+    {% endif %}
+
+</body>
+</html>
